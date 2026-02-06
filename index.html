@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Tedlu ❤️ | Valentine Week</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffdee9, #b5fffc);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 700px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 22px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      animation: fadeIn 1s ease;
+    }
+
+    h1 {
+      color: #e91e63;
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+    }
+
+    p {
+      font-size: 1.05rem;
+      color: #333;
+      line-height: 1.7;
+    }
+
+    .btn {
+      margin-top: 24px;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 30px;
+      background: #e91e63;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      background: #d81b60;
+    }
+
+    .flower {
+      margin-top: 22px;
+      animation: bloom 2s ease-in-out infinite alternate;
+    }
+
+    .flower img {
+      width: 100%;
+      max-width: 320px;
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes bloom {
+      from {
+        transform: scale(0.95);
+      }
+      to {
+        transform: scale(1.05);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <audio id="music" loop>
+    <source src="perfect-ed-sheeran.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="container" id="app"></div>
+
+  <script>
+    const phases = [
+      {
+        title: "Welcome Tedlu ❤️",
+        text: "Hi Tedlu… this little space on the internet is made only for you. A soft beginning to something special."
+      },
+      {
+        title: "Valentine Week Begins",
+        text: "From today, every day carries a feeling — and every feeling reminds me of you."
+      },
+      {
+        title: "Rose Day 🌹",
+        text: "A rose for you — not just because it’s Rose Day, but because you make everything around you beautiful."
+      },
+      {
+        title: "What You Mean to Me",
+        text: "You are calm in chaos, warmth in silence, and happiness in the smallest moments."
+      },
+      {
+        title: "Little Memories",
+        text: "Some moments don’t need pictures. They stay forever in the heart — just like you."
+      },
+      {
+        title: "Why You’re Special",
+        text: "Because you’re genuine. Because you care deeply. Because being you is more than enough."
+      },
+      {
+        title: "A Promise",
+        text: "Valentine’s Week may begin, but I don’t need a special day to choose you. With you, every ordinary moment turns into something I want to keep forever. I don’t have a rose in my hands today, so let this sunflower speak for me. You are the part of my life that makes everything else feel complete. Love you 🤍"
+      },
+      {
+        title: "Smile for Me 😊",
+        text: "If this page made you smile even a little, then it has done exactly what it was meant to do."
+      },
+      {
+        title: "Almost There",
+        text: "One last thing… something bright, warm, and full of happiness."
+      },
+      {
+        title: "For You, Tedlu 🌻",
+        text: "Just like a sunflower turns towards the light, you bring light into my world — always.",
+        flower: true
+      }
+    ];
+
+    let index = 0;
+    const app = document.getElementById("app");
+    const music = document.getElementById("music");
+
+    function render() {
+      const phase = phases[index];
+
+      app.innerHTML = `
+        <h1>${phase.title}</h1>
+        <p>${phase.text}</p>
+        ${phase.flower ? `
+          <div class="flower">
+            <img src="flowers.jpeg" alt="Sunflower for Tedlu">
+          </div>` : ""}
+        ${index < phases.length - 1 ? 
+          '<button class="btn" onclick="nextPhase()">Next</button>' :
+          '<p><strong>Happy Valentine Week ❤️</strong></p>'}
+      `;
+    }
+
+    function nextPhase() {
+      if (music.paused) {
+        music.play();
+      }
+      index++;
+      render();
+    }
+
+    render();
+  </script>
+
+</body>
+</html>
